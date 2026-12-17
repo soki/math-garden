@@ -100,17 +100,52 @@
       "file": "celebrate.wav",
       "extra_style": "清楚地读出“小花园”三个字，园字必须清晰完整，保持慢速。"
     },
-    "hint-empty": {
-      "text": "看看空篮子，想一想，再回去填答案。",
-      "file": "hint-empty.wav"
+    "hint-empty-v2": {
+      "text": "看看篮子，还有吗？",
+      "file": "hint-empty-v2.wav"
     },
     "hint-combine": {
       "text": "把两篮草莓合在一起，再点一点，数一数。",
       "file": "hint-combine.wav"
     },
-    "hint-count": {
-      "text": "点一点，数一数。想好了，再回去填答案。",
-      "file": "hint-count.wav"
+    "hint-count-v2": {
+      "text": "点一点，数一数。",
+      "file": "hint-count-v2.wav"
+    },
+    "welcome": {
+      "text": "一起玩吧！",
+      "file": "welcome.wav"
+    },
+    "invite": {
+      "text": "一起数数吧！",
+      "file": "invite.wav"
+    },
+    "succeeded": {
+      "text": "你做到了！",
+      "file": "succeeded.wav",
+      "extra_style": "这是一条很短的答题反馈。语速要快，一口气在零点八秒说完，不可拖长尾音。"
+    },
+    "well-counted": {
+      "text": "数得真好！",
+      "file": "well-counted.wav",
+      "extra_style": "这是一条很短的答题反馈。语速要快，一口气在零点八秒说完，不可拖长尾音。“数”读第三声。"
+    },
+    "bloom": {
+      "text": "小花开啦！",
+      "file": "bloom.wav",
+      "extra_style": "用轻快欢欣的语气在一秒半内说完。"
+    },
+    "bye": {
+      "text": "下次再玩吧！",
+      "file": "bye.wav"
+    },
+    "take-two": {
+      "text": "先拿走两颗草莓。",
+      "file": "take-two.wav"
+    },
+    "taken-two": {
+      "text": "拿走两颗",
+      "file": "taken-two.wav"
     },
     "plus": {
       "text": "加",

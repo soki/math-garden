@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { Advance } from '../src/advance.ts';
+
+test('an old timer cannot advance after a pause, manual advance or another question', t => {
+  t.mock.timers.enable({apis: ['setTimeout']});
+  const runner = new Advance();
+  let count = 0, enabled = 0;
+  const begin = (auto = true) => runner.afterAnswer(auto, 1500, () => enabled++, () => count++);
+  begin();
+  runner.cancel();
+  t.mock.timers.tick(3000);
+  assert.equal(enabled, 0);
+  begin();
+  t.mock.timers.tick(899);
+  assert.equal(enabled, 0);
+  t.mock.timers.tick(1);
+  assert.equal(enabled, 1);
+  runner.cancel();
+  begin(false);
+  t.mock.timers.tick(3000);
+  assert.equal(count, 0);
+  assert.equal(enabled, 2);
+  begin();
+  begin();
+  t.mock.timers.tick(900);
+  t.mock.timers.tick(3000);
+  assert.equal(enabled, 3);
+  assert.equal(count, 1);
+});

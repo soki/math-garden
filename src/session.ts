@@ -40,6 +40,20 @@ export function summary(session: Session) {
     review: session.records.filter(r => (r.attempts > 0 || r.helped || r.status === 'skipped') && (r.status === 'skipped' || r.firstAnswer !== r.question.answer || r.helped)),
   };
 }
+
+function validHistory(s: Session): boolean {
+  if (s.completed && s.index !== s.records.length - 1) return false;
+  return s.records.every((r, index) => {
+    if ((r.attempts === 0) !== (r.firstAnswer === null)) return false;
+    if (index > s.index) return r.status === 'answering' && !r.attempts && !r.helped;
+    if (r.status === 'correct') {
+      return r.attempts > 0 && (r.attempts === 1) === (r.firstAnswer === r.question.answer);
+    }
+    if (r.firstAnswer === r.question.answer) return false;
+    if (r.status === 'skipped') return true;
+    return index === s.index && !s.completed && (r.status === 'answering' || r.attempts > 0);
+  });
+}
 export function isSession(value: unknown): value is Session {
   if (!value || typeof value !== 'object') return false;
   const s = value as Session;
@@ -53,7 +67,7 @@ export function isSession(value: unknown): value is Session {
         && (r.firstAnswer === null || (Number.isInteger(r.firstAnswer) && r.firstAnswer >= 0 && r.firstAnswer <= 99))
         && typeof r.helped === 'boolean' && ['answering', 'retry', 'correct', 'skipped'].includes(r.status)
         && Array.isArray(r.options) && (r.options.length === 0 || (r.options.length === 3 && new Set(r.options).size === 3 && r.options.includes(q.answer) && r.options.every(n => Number.isInteger(n) && n >= 0 && n <= 20)));
-    });
+    }) && validHistory(s);
 }
 export function restoreSession(value: unknown): Session | null {
   if (!value || typeof value !== 'object') return null;

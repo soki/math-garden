@@ -8,10 +8,15 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "generate:voice": "python3 tools/generate_voice.py"
+    "generate:voice": "python3 tools/generate_voice.py",
+    "test:browser": "npm run build && node --experimental-strip-types tests/browser.mjs"
   },
   "devDependencies": {
+    "playwright": "^1.57.0",
     "typescript": "~5.9.3",
     "vite": "^7.2.2"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.3.1"
   }
 }

@@ -3,9 +3,18 @@ const phrases: { [text: string]: string } = {
   '真棒！': 'correct',
   '再试试。': 'retry',
   '小花园长大啦！': 'celebrate',
-  '看看空篮子，想一想，再回去填答案。': 'hint-empty',
+  '一起玩吧！': 'welcome',
+  '一起数数吧！': 'invite',
+  '你做到了！': 'succeeded',
+  '数得真好！': 'well-counted',
+  '小花开啦！': 'bloom',
+  '下次再玩吧！': 'bye',
+  '看看篮子，还有吗？': 'hint-empty-v2',
   '把两篮草莓合在一起，再点一点，数一数。': 'hint-combine',
-  '点一点，数一数。想好了，再回去填答案。': 'hint-count',
+  '点一点，数一数。': 'hint-count-v2',
+  // Mandarin uses 两 before a classifier but 二 for an operand or count.
+  '先拿走2颗草莓。': 'take-two',
+  '拿走2颗': 'taken-two',
 };
 const number = (value: string) => `number-${Number(value)}`;
 export function voiceClipsFor(text: string): string[] {

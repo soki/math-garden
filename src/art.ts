@@ -1,6 +1,20 @@
 const wrap = (body: string, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 48 48" fill="none" aria-hidden="true">${body}</svg>`;
 export function icon(name: string, cls = ''): string {
   const shapes: { [key: string]: string } = {
+    play: '<path fill="currentColor" d="M12 9Q12 3 18 6l23 14q5 4 0 8L18 42q-6 3-6-3Z"/>',
+    pause: '<path stroke="currentColor" stroke-width="9" stroke-linecap="round" d="M15 11v26m18-26v26"/>',
+    skip: '<path fill="currentColor" d="M8 12q0-4 4-2l19 11q4 3 0 6L12 38q-4 2-4-2Z"/><path stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M38 11v26"/>',
+    next: '<path d="M7 24h33M25 9l15 15-15 15" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>',
+    tick: '<path d="m11 24 9 10 17-20" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+    cross: '<path d="m13 13 22 22m0-22L13 35" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+    erase: '<path d="M17 10h22q4 0 4 4v20q0 4-4 4H17q-2 0-4-2L4 25q-1-1 0-2l9-11q2-2 4-2Z M22 18l12 12m0-12L22 30" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    wave: '<path d="M6 21v6m9-14v22M24 6v36m9-27v18m9-13v8" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/>',
+    home: '<path d="M5 22 21 8q3-3 6 0l16 14m-34-2v17q0 4 4 4h7V29h8v12h7q4 0 4-4V20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+    again: '<path d="M7 23A17 17 0 1 1 12 36M6 10v14h14" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    adults: '<g stroke="currentColor" stroke-linecap="round" stroke-width="3.7"><circle cx="18" cy="14" r="8"/><path d="M4 39c0-15 14-16 20-12m1 14c0-12 18-12 18 0"/><circle cx="34" cy="21" r="6"/></g>',
+    combine: '<path d="m4 9 13 14L4 37m40-28L31 23l13 14" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>',
+    drop: '<path d="M24 4Q10 22 10 29a14 14 0 0 0 28 0Q38 22 24 4Z" fill="currentColor"/><path d="M16 29q0 5 5 7" stroke="#fff" stroke-linecap="round" stroke-width="3"/>',
+    point: '<path d="M18 24V9a4 4 0 0 1 8 0v9c2-5 8-3 8 1 4-3 8 1 8 6v6l-5 11H19L6 27c-4-6 2-10 7-6l5 5Z" fill="#fffaf1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>',
     flower: '<path d="M24 31v13m0-6c-10 0-12-7-12-7 9-1 12 7 12 7m0-4c8 0 11-6 11-6-8-1-11 6-11 6" stroke="#779664" stroke-width="2.5" stroke-linecap="round"/><g fill="#e6a2b2"><ellipse cx="24" cy="12" rx="6" ry="9"/><ellipse cx="24" cy="26" rx="6" ry="9"/><ellipse cx="17" cy="19" rx="9" ry="6"/><ellipse cx="31" cy="19" rx="9" ry="6"/></g><circle cx="24" cy="19" r="6" fill="#f7d575"/>',
     seed: '<path d="M25 38V21" stroke="#78955d" stroke-width="2.5" stroke-linecap="round"/><path d="M25 26C10 27 8 13 8 13c14-1 18 7 17 13Z" fill="#bacd8a"/><path d="M25 21C24 10 37 8 37 8c2 12-5 16-12 13Z" fill="#8cab72"/><ellipse cx="24" cy="39" rx="14" ry="4" fill="#e2c59c"/>',
     sprout: '<path d="M25 43V19" stroke="#79975f" stroke-width="2.5" stroke-linecap="round"/><path d="M25 31C9 33 7 18 7 18c15-2 19 6 18 13Z" fill="#b4cd8b"/><path d="M25 22C23 9 39 6 39 6c2 14-5 18-14 16Z" fill="#87a96f"/>',
@@ -17,24 +31,88 @@ export function icon(name: string, cls = ''): string {
   };
   return wrap(shapes[name] || shapes.flower, cls);
 }
-export function gardenArt(): string {
-  return `<svg class="garden-art" viewBox="0 0 580 340" fill="none" role="img" aria-label="小兔在花园里浇花，小花和蝴蝶陪你一起学习">
-  <defs><linearGradient id="hill" x1="290" y1="180" x2="290" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#dfebd0"/><stop offset="1" stop-color="#c9dcb2"/></linearGradient></defs>
-  <path d="M58 258C42 170 113 90 202 96c78-92 221-56 234 50 100 4 118 113 53 143Z" fill="#f0eedc"/>
-  <g fill="#fffdf6"><ellipse cx="111" cy="95" rx="42" ry="13"/><ellipse cx="96" cy="87" rx="15" ry="15"/><ellipse cx="118" cy="82" rx="20" ry="19"/><ellipse cx="426" cy="67" rx="36" ry="10"/><ellipse cx="423" cy="58" rx="16" ry="15"/></g>
-  <g stroke="#d9b861" stroke-width="2.5" stroke-linecap="round"><path d="M348 42v-9m0 73v-9m-26-29h-9m70 0h-9m-45-19-7-7m52 52-7-7m0-38 7-7m-45 45-7 7"/></g><circle cx="348" cy="68" r="23" fill="#f5d88a"/><circle cx="341" cy="65" r="1.5" fill="#a58b51"/><circle cx="355" cy="65" r="1.5" fill="#a58b51"/><path d="M342 74q6 5 12 0" stroke="#a58b51" stroke-width="2" stroke-linecap="round"/>
-  <path d="M42 278c41-60 109-88 185-56 91-71 198-68 305 48v37H42Z" fill="url(#hill)"/>
-  <ellipse cx="287" cy="300" rx="235" ry="16" fill="#c6d5ab" opacity=".5"/>
-  <g stroke="#c4b58f" stroke-width="6" stroke-linecap="round"><path d="M432 195v91m29-98v98m30-76v76M422 226h84m-84 28h84"/></g>
-  <g stroke="#7f9c64" stroke-width="4" stroke-linecap="round"><path d="M356 281v-62m49 60v-91m-86 93v-32m-174 35v-43M89 281v-37"/></g>
-  <g fill="#9fba7e"><path d="M355 267c-24 0-26-21-26-21 22 0 26 21 26 21m1-17c21 0 24-20 24-20-22 0-24 20-24 20m48 8c24 0 26-23 26-23-24 0-26 23-26 23m-1-23c-21 0-25-21-25-21 22 0 25 21 25 21M145 267c-21 0-23-18-23-18 20 0 23 18 23 18M89 269c17 0 20-17 20-17-19 0-20 17-20 17"/></g>
-  ${flowerAt(355, 213, '#e5a0ae', 1)}${flowerAt(405, 183, '#d2b9d7', 1.14)}${flowerAt(145, 237, '#f5d88a', .85)}${flowerAt(89, 241, '#faf4e4', .6)}${flowerAt(319, 246, '#faf4e4', .58)}
-  <g transform="translate(174 100)"><ellipse cx="56" cy="180" rx="47" ry="9" fill="#a7bd8a" opacity=".5"/><ellipse cx="52" cy="143" rx="39" ry="43" fill="#faf4e5" stroke="#dacfb8" stroke-width="2"/><ellipse cx="27" cy="178" rx="23" ry="10" fill="#faf4e5" stroke="#dacfb8" stroke-width="2"/><ellipse cx="74" cy="178" rx="21" ry="10" fill="#faf4e5" stroke="#dacfb8" stroke-width="2"/><ellipse cx="30" cy="39" rx="14" ry="38" transform="rotate(-12 30 39)" fill="#fff9eb" stroke="#dacfb8" stroke-width="2"/><ellipse cx="66" cy="37" rx="14" ry="37" transform="rotate(8 66 37)" fill="#fff9eb" stroke="#dacfb8" stroke-width="2"/><ellipse cx="30" cy="36" rx="6" ry="24" transform="rotate(-12 30 36)" fill="#edc1bf"/><ellipse cx="66" cy="34" rx="6" ry="23" transform="rotate(8 66 34)" fill="#edc1bf"/><ellipse cx="49" cy="89" rx="43" ry="37" fill="#fff9eb" stroke="#dacfb8" stroke-width="2"/><circle cx="33" cy="85" r="3" fill="#655647"/><circle cx="63" cy="85" r="3" fill="#655647"/><ellipse cx="24" cy="96" rx="8" ry="5" fill="#edc1bf"/><ellipse cx="74" cy="96" rx="8" ry="5" fill="#edc1bf"/><path d="m45 95 4 3 4-3m-4 3v4m-7-1q7 8 14 0" stroke="#9a7c6c" stroke-width="2" stroke-linecap="round"/><path d="M24 119q28 16 55-2l4 39q-26 20-62 0Z" fill="#d9a9b0"/><path d="M39 129h27v21q-13 10-27 0Z" fill="#ecc9c8"/><path d="M75 129q19 0 22 13" stroke="#dacfb8" stroke-width="16" stroke-linecap="round"/><path d="M75 128q19 0 22 13" stroke="#fff9eb" stroke-width="13" stroke-linecap="round"/>
-  <g transform="translate(85 131) rotate(-15)"><path d="M8 4c-19-15-30 8-15 17" stroke="#8ca6a0" stroke-width="5"/><path d="M0 5h39v29q-20 10-39 0Z" fill="#9cb9b0"/><path d="m39 18 29-12 3 6-32 19" fill="#9cb9b0"/><ellipse cx="70" cy="8" rx="5" ry="10" transform="rotate(-35 70 8)" fill="#7c9d94"/><path d="M75 15l4 6m1-10 6 4m-12 7 2 7" stroke="#94b8c7" stroke-width="2.5" stroke-linecap="round"/></g></g>
-  <g transform="translate(470 127) rotate(-16)"><path d="M0 7C-30-21-29 18-3 15c-26 15-9 30 5 8 12 18 30 5 6-7 29 2 25-32-6-9Z" fill="#d5b9d9"/><path d="M2 7v16" stroke="#9c89a1" stroke-width="2"/></g>
-  <g fill="#f7efda"><circle cx="115" cy="296" r="3"/><circle cx="454" cy="294" r="3"/><circle cx="372" cy="298" r="3"/></g><g stroke="#8ba16d" stroke-width="2" stroke-linecap="round"><path d="m112 277 3-9 4 9m333 0 3-8 4 8m-71 8 3-7 3 7"/></g>
-  </svg>`;
+
+function daisy(petals: string, center = '#ffc940') {
+  return `<g fill="${petals}">${Array.from({ length: 6 }, (_, i) =>
+    `<ellipse cy="-12" rx="8.8" ry="12" transform="rotate(${60*i})"/>`).join('')}<circle r="9" fill="${center}"/></g>`;
 }
-function flowerAt(x: number, y: number, color: string, scale: number) {
-  return `<g transform="translate(${x} ${y}) scale(${scale})" fill="${color}"><ellipse cy="-12" rx="9" ry="12"/><ellipse cy="12" rx="9" ry="12"/><ellipse cx="-12" rx="12" ry="9"/><ellipse cx="12" rx="12" ry="9"/><circle r="8" fill="#eac974"/></g>`;
+
+const berryShape = `<path d="M8 19C10 8 38 8 40 19c3 11-10 24-16 24S5 30 8 19Z" fill="#ff5961" stroke="#b63141" stroke-width="2.3"/>
+  <path d="M10 23q0-4 5-5" stroke="#ffbfb1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M23 10q-6-6-13-2l6 4-6 5 10-1 4 6 4-6 10 1-6-5 6-4q-6-3-12 1l2-6-5-1Z" fill="#72ae42" stroke="#407435" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M17 24v1m14-2v1m-7 3v1m-6 3v1m12-2v1m-6 4v1" stroke="#ffe99b" stroke-linecap="round" stroke-width="2.4"/>`;
+export const berry = () => wrap(berryShape, 'berry');
+export function basket(filled = true) {
+  return wrap(`<g stroke="#94562e" stroke-linejoin="round">
+    <path d="M10 29C9 0 39 0 38 29" stroke-width="6"/><path d="M10 29C9 0 39 0 38 29" stroke="#ffcd7b" stroke-width="2.5"/>
+    <ellipse cx="24" cy="25" rx="21" ry="5" fill="#954f32" stroke-width="2"/>
+    ${filled ? `<g transform="translate(4 6) rotate(-12 10 10) scale(.51)">${berryShape}</g><g transform="translate(18 5) rotate(15 10 10) scale(.55)">${berryShape}</g>` : ''}
+    <path d="M5 26h38l-5 14q-14 6-28 0Z" fill="#ffbe66" stroke-width="2.5"/>
+    <path d="m15 28 2 13m16-13-2 13m-7-13v14M8 34q16 4 32 0" stroke="#d9893b" stroke-width="2"/>
+    <path d="M5 24q19 4 38 0c4 0 4 5 0 6q-19 4-38 0c-4-1-4-6 0-6Z" fill="#ffdd96" stroke-width="2"/></g>`, 'basket');
+}
+
+export type Mood = 'hello' | 'read' | 'think' | 'help' | 'count' | 'happy' | 'water' | 'clap';
+export function rabbit(mood: Mood) {
+  const thought = mood === 'think' || mood === 'help';
+  const joy = mood === 'happy' || mood === 'water' || mood === 'clap';
+  const arm = (path: string, cls = '') => `<g class="${cls}"><path d="${path}" stroke-width="23"/><path d="${path}" stroke="#fffef8" stroke-width="17"/></g>`;
+  const ear = (x: number, angle: number) => `<g transform="rotate(${angle} ${x} 72)">
+    <ellipse cx="${x}" cy="47" rx="17" ry="42" fill="#fffef8"/>
+    <ellipse cx="${x}" cy="47" rx="8.8" ry="31" fill="#ffbbbf" stroke="none"/></g>`;
+  return `<svg class="bunny bunny-${mood}" viewBox="0 0 200 213" fill="none" aria-hidden="true">
+    <ellipse cx="100" cy="202" rx="63" ry="8" fill="#586529" opacity=".17"/>
+    <g class="bunny-body" stroke="#704638" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="54" cy="175" r="14" fill="#fffef8"/>
+    <path d="M73 123Q44 165 68 193q32 11 64 0 21-29-4-70Z" fill="#fffef8"/>
+    <ellipse cx="76" cy="194" rx="19" ry="10" fill="#fffef8"/><ellipse cx="125" cy="194" rx="19" ry="10" fill="#fffef8"/>
+    <path d="m72 135 54-2q0 27 15 46-34 20-81 2 12-27 12-46Z" fill="#f78096"/>
+    <path d="M85 157h30v13c0 15-30 15-30 0Z" fill="#ffb3bb" stroke="#c45769" stroke-width="2.7"/>
+    <path d="M100 174c-16-10-5-15 0-10 5-6 16 0 0 10Z" fill="#fff4dc" stroke="none"/>
+    ${mood === 'happy' ? arm('M69 151Q44 156 30 133') : mood === 'hello' ? arm('M70 150Q46 166 30 139','wave-paw') : ''}
+    <g class="bunny-head" transform="rotate(${thought ? -10 : mood === 'hello' ? 5 : 0} 100 124)">
+      ${ear(78,joy ? -8 : -15)}${ear(122,thought ? 26 : 12)}
+      <path d="M39 101C40 65 70 54 100 54s60 12 61 47c12 34-18 46-61 46s-73-12-61-46Z" fill="#fffef8"/>
+      <path d="M42 121q12 22 59 21 41 1 56-19-6 22-57 22-51 0-58-24" stroke="none" fill="#f7e3cc"/>
+      <g stroke="none" fill="#ffb2ac"><ellipse cx="59" cy="119" rx="12" ry="7"/><ellipse cx="141" cy="119" rx="12" ry="7"/></g>
+      <g stroke="#ee8078" stroke-width="2"><path d="m54 120 2-4m4 5 2-4m74 3 2-4m4 5 2-4"/></g>
+      ${joy ? '<path d="M65 108q9-17 18 0m34 0q9-17 18 0" stroke-width="5"/>' :
+        `<g class="eyes" transform="translate(${mood === 'read' ? 4 : 0} ${thought ? -1 : 1})" fill="#513327" stroke="none">
+          <ellipse cx="74" cy="103" rx="6.7" ry="8.5"/><ellipse cx="126" cy="103" rx="6.7" ry="8.5"/>
+          <g fill="white"><circle cx="72" cy="100" r="2.5"/><circle cx="124" cy="100" r="2.5"/></g></g>`}
+      ${thought ? '<path d="m66 91 9-5m49 1 9 2M95 125q5-6 10 0" stroke-width="3.5"/>' :
+        joy || mood === 'hello' ? '<path d="M91 116q9 3 18 0c-1 18-16 18-18 0Z" fill="#f78382" stroke-width="3"/>' :
+        '<path d="M89 117q5 8 11 0 6 8 11 0" stroke-width="3"/>'}
+      <path d="M96 110h8l-4 4Z" fill="#814739" stroke-width="2.7"/>
+      <g transform="translate(143 66) scale(.7)" stroke="#ad6837" stroke-width="2.8">${daisy('#ffcf46','#f5803a')}</g>
+    </g>
+    ${mood === 'think' ? arm('M68 159Q80 158 87 139') : mood === 'clap' ? arm('M67 155Q80 161 91 153','clap-paw') : !['happy','hello'].includes(mood) ? arm('M63 149Q56 158 64 166') : ''}
+    ${arm(mood === 'help' ? 'M137 150Q148 154 155 173' : mood === 'read' ? 'M137 150Q159 156 172 142' :
+       mood === 'happy' || mood === 'hello' ? 'M135 151Q160 156 174 134' : mood === 'clap' ? 'M134 156Q118 160 110 153' : 'M136 150Q136 161 128 166')}
+    ${mood === 'water' ? `<g class="watering" transform="translate(128 146) rotate(15)">
+      <path d="M5 5Q-15-8-14 10T4 23M34 20l25-22 5 6-29 27" stroke="#296869" stroke-width="5" fill="#75d4d7"/>
+      <path d="M0 1h39v31Q19 39 0 32Z" fill="#75d4d7" stroke="#296869"/>
+      <path d="M56-7 69 7" stroke="#296869" stroke-width="7"/><path d="M6 12v13" stroke="#d9fcfb" stroke-width="5"/></g>` : ''}
+    ${mood === 'count' ? `<g transform="translate(104 140) scale(.34)" stroke="none">${basket()}</g>` : ''}
+    </g></svg>`;
+}
+
+const colors = ['#fb7693','#ffbf3e','#a786ec','#ff8a4e'];
+export function pot(stage: number, i: number) {
+  return `<svg class="pot" viewBox="0 0 80 96" aria-hidden="true">
+    <ellipse cx="40" cy="89" rx="33" ry="5" fill="#595842" opacity=".18"/>
+    <path d="M13 55h54l-7 31q-20 8-40 0Z" stroke="#995538" stroke-width="3.5" fill="#ef8d57"/>
+    <path d="M18 63q20 6 44 0" fill="none" stroke="#cc6438" stroke-width="5"/>
+    <rect x="8" y="48" width="64" height="14" rx="6" stroke="#995538" stroke-width="3.5" fill="#ffb579"/>
+    <ellipse cx="40" cy="50" rx="27" ry="5" fill="#815038"/>
+    ${stage === 1 ? '<path d="M35 48q-3-13 13-17 1 18-13 17Z" fill="#fdd672" stroke="#986127" stroke-width="3"/>' : ''}
+    ${stage > 1 ? `<g stroke="#39724a" stroke-width="3" fill="#8fd059" stroke-linejoin="round">
+    <path d="M40 51V${stage > 2 ? 23 : 37}" stroke-width="4"/>
+    <path d="M40 46Q21 49 18 32q19-2 22 14ZM40 40q16 3 21-15-16-1-21 15Z"/>
+    ${stage === 3 ? '<path d="M40 31Q22 32 24 15q17 3 16 16Z"/>' : ''}</g>` : ''}
+    ${stage === 4 ? `<path d="M40 32Q23 29 32 11l7 5 7-9q13 16-6 25Z" stroke="#935049" stroke-width="3" fill="${colors[i]}"/>` : ''}
+    ${stage === 5 ? `<g class="blossom"><g transform="translate(40 24) scale(.98)" stroke="#8b5337" stroke-width="2.3">${daisy(colors[i], '#ffe57c')}</g></g>` : ''}
+    <g fill="#603e2a"><circle cx="30" cy="73" r="2.6"/><circle cx="50" cy="73" r="2.6"/></g>
+    <path d="M36 76q4 6 8 0" stroke="#603e2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>`;
 }

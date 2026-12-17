@@ -24,3 +24,24 @@ export function touchFruit(hint: HintState, index: number): number | null {
   if (!hint.counted.includes(index)) hint.counted.push(index);
   return hint.counted.indexOf(index) + 1;
 }
+
+/** Rebuild from the current question and accept only moves a child can actually make. */
+export function restoreHint(question: Question, value: unknown): HintState | null {
+  const saved = value as Partial<HintState> | null;
+  const q = saved?.question;
+  if (!saved || !q || q.op !== question.op || q.a !== question.a || q.b !== question.b
+      || q.answer !== question.answer || typeof saved.combined !== 'boolean'
+      || (question.op === '−' && saved.combined)
+      || !Array.isArray(saved.removed) || !Array.isArray(saved.counted)) return null;
+
+  const hint = createHint(question);
+  hint.combined = saved.combined;
+  for (const i of saved.removed) {
+    if (hintStage(hint) !== 'remove' || touchFruit(hint, i) === null) return null;
+  }
+  for (const i of saved.counted) {
+    const next = hint.counted.length + 1;
+    if (hintStage(hint) !== 'count' || touchFruit(hint, i) !== next) return null;
+  }
+  return hint;
+}
